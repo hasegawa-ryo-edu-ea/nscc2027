@@ -240,7 +240,7 @@
 
   /* Intro curtain (index.html only) */
   #intro{
-    position:fixed;top:0;left:0;width:100%;height:100vh;z-index:500;
+    position:absolute;top:0;left:0;width:100%;height:100vh;z-index:500;
     display:flex;align-items:center;justify-content:center;cursor:pointer;
     padding:0 32px;box-sizing:border-box;overflow:hidden;
     background:linear-gradient(90deg,#8c53ff 0%,#8c53ff 37%,#5de1e6 62%,#5de1e6 100%);
@@ -517,11 +517,8 @@
     transition-delay:0s !important;
   }
 }
-  }
-}
 
 /* ロゴを通常のスクロールで流し、本文を1画面分だけ固定する */
-.curtain #intro { position:absolute; }
 .curtain #intro, .curtain #introSpacer { height:100vh; height:100svh; }
 .curtain #site { position:sticky; top:0; z-index:0; }
 @supports (animation-timeline: scroll()) {
