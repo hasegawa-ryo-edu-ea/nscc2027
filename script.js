@@ -75,7 +75,8 @@ function setActiveNav(){
   });
 }
  
-document.addEventListener('DOMContentLoaded', () => {
+// 各ページの末尾で読み込むため、後続のNEWS用スクリプトを待たずに初期化する。
+(function initNavigation() {
   renderDropdown();
   renderNews();
   setActiveNav();
@@ -131,4 +132,4 @@ document.addEventListener('DOMContentLoaded', () => {
     if(window.innerWidth > 720 && mainNav.classList.contains('open')) setNavOpen(false);
     positionMobileNav();
   });
-});
+})();
