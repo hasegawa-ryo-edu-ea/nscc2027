@@ -520,7 +520,16 @@
 
 /* ロゴを通常のスクロールで流し、本文を1画面分だけ固定する */
 .curtain #intro, .curtain #introSpacer { height:100vh; height:100svh; }
-.curtain #site { position:sticky; top:0; z-index:0; }
+.curtain #site { position:sticky; top:var(--header-height, 0px); z-index:0; }
+@media (max-width:720px) {
+  /* メニュー自体はすぐ操作できるようにし、項目のアニメーションは残す */
+  .curtain nav.main-nav, .curtain nav.main-nav.open {
+    clip-path:none;
+    transition:none;
+  }
+  .menu-toggle .bars { pointer-events:none; }
+  .menu-toggle { touch-action:manipulation; }
+}
 @supports (animation-timeline: scroll()) {
   @keyframes hintOut { to { opacity:0; } }
   .curtain .intro-scroll {
