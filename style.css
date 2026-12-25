@@ -532,3 +532,11 @@
     animation-range:0px 20svh;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-logo,
+  .curtain .intro-scroll,
+  .intro-scroll i {
+    animation: none;
+  }
+}
