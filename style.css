@@ -519,3 +519,16 @@
 }
   }
 }
+
+/* ロゴを通常のスクロールで流し、本文を1画面分だけ固定する */
+.curtain #intro { position:absolute; }
+.curtain #intro, .curtain #introSpacer { height:100vh; height:100svh; }
+.curtain #site { position:sticky; top:0; z-index:0; }
+@supports (animation-timeline: scroll()) {
+  @keyframes hintOut { to { opacity:0; } }
+  .curtain .intro-scroll {
+    animation:hintOut linear both;
+    animation-timeline:scroll(root);
+    animation-range:0px 20svh;
+  }
+}
