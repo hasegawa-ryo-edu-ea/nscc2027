@@ -22,7 +22,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - run: node .github/nscc/check.cjs
+      - run: node .github/nscc/check.cjs && node .github/nscc/test.cjs
       - uses: actions/configure-pages@v6
       - name: Prepare static website
         run: |

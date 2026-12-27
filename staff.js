@@ -11,6 +11,27 @@
 
   /* ---------- 通信 ---------- */
 
+  $('campaignForm').onsubmit = async function (e) {
+    e.preventDefault();
+    $('issue').disabled = true;
+    $('issued').hidden = $('copyLink').hidden = true;
+    setMsg('linkMsg', '発行中…');
+    try {
+      const r = await api('issue', {token, source:$('medium').value, label:$('placement').value.trim(), path:$('destination').value});
+      if (handleAuthFail(r)) return;
+      if (!r.ok) return setMsg('linkMsg',r.error,true);
+      $('issued').value = r.url;
+      $('issued').hidden = $('copyLink').hidden = false;
+      setMsg('linkMsg','発行しました。');
+    } catch { setMsg('linkMsg','発行結果を確認できません。管理者にお問い合わせください。',true); }
+    finally { $('issue').disabled = false; }
+  };
+  $('copyLink').onclick = async () => {
+    $('issued').select();
+    try { await navigator.clipboard.writeText($('issued').value); setMsg('linkMsg','コピーしました。'); }
+    catch { setMsg('linkMsg','選択したURLをコピーしてください。'); }
+  };
+
   function api(action, data) {
     var payload = { action: action };
     for (var k in data) payload[k] = data[k];
@@ -43,6 +64,9 @@
   }
 
   function goLogin(message, isError) {
+    $('campaignForm').reset();
+    $('issued').hidden = $('copyLink').hidden = true;
+    setMsg('linkMsg','');
     token = null;
     member = null;
     try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) { /* 無視 */ }
