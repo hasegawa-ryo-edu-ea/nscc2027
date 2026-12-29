@@ -53,7 +53,10 @@
     const u=new URL(a.href);
     if(a.matches('[data-apply]') || /^(forms.gle|docs.google.com)$/.test(u.hostname)) emit('apply_click');
     if(a.closest('#sponsors') && a.origin!==location.origin) emit('sponsor_click',a.dataset.sponsor||'other');
-    if(/(^|\.)instagram\.com$/.test(u.hostname)) emit('instagram_click');
+    if(/(^|\.)instagram\.com$/.test(u.hostname)) {
+      const placement=u.searchParams.get('utm_content')||'';
+      emit('instagram_click',/^[a-z0-9-]+_(banner|footer)$/.test(placement)?placement:'other');
+    }
     if(/^(mailto|tel):/.test(u.protocol)||u.pathname==='/contact.html') emit('contact_click');
     if(/maps\.|\/maps/.test(a.href)) emit('map_click');
     if(a.hasAttribute('download')||/\.(pdf|docx?|xlsx?|zip|pptx?)$/i.test(u.pathname)) emit('file_download');

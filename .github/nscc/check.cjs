@@ -29,3 +29,17 @@ for(const f of fs.readdirSync('.').filter(f=>f.endsWith('.html'))){
     assert(fs.existsSync(decodeURIComponent(url.replace(/^\//,''))||'.'),f+' → '+url);
   }
 }
+const placements=new Set();
+for(const f of fs.readdirSync('.').filter(f=>f.endsWith('.html'))){
+  const links=[...read(f).matchAll(/href="(https:\/\/www\.instagram\.com\/[^"]+)"/g)];
+  assert.equal(links.length,f==='index.html'?2:1);
+  for(const [i,match] of links.entries()){
+    const url=new URL(match[1].replaceAll('&amp;','&'));
+    const slot=f.slice(0,-5)+(f==='index.html'&&i===0?'_banner':'_footer');
+    assert.equal(url.pathname,'/nscc_2027/');
+    assert.equal(url.searchParams.get('utm_content'),slot);
+    assert.equal(url.searchParams.get('utm_campaign'),'official_instagram');
+    placements.add(slot);
+  }
+}
+assert.equal(placements.size,16);
