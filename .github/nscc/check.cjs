@@ -51,3 +51,15 @@ function redirected(referrer){
 assert.equal(redirected('https://www.nscc-seitokai.com/ig').campaign_content,'profile');
 assert.equal(redirected('https://www.nscc-seitokai.com/go?p0123456789ab').campaign_name,'nscc_0123456789ab');
 assert.equal(redirected('https://example.org/ig').campaign_source,undefined);
+const opening=read('index.html').match(/<script>\s*(\/\/ Only returns[\s\S]*?)<\/script>/)[1];
+function skipsIntro(from,search=''){
+  let skipped=false;
+  const location=new URL('https://www.nscc-seitokai.com/'+search);
+  vm.runInNewContext(opening,{URL,URLSearchParams,location,performance,history:{scrollRestoration:'auto'},
+    document:{referrer:new URL(from,location).href,documentElement:{classList:{add(){skipped=true}}}}});
+  return skipped;
+}
+for(const path of ['/ig','/ig/','/go?p0123456789ab','/go.html','/future-link','/','https://instagram.com/'])assert(!skipsIntro(path));
+assert(!skipsIntro('/overview.html','?utm_source=instagram'));
+assert(skipsIntro('/overview.html'));
+assert(skipsIntro('/committee-ict.html'));
