@@ -5,6 +5,26 @@
   const path = location.pathname;
   const known = /^\/(?:(?:index|overview|program|recruitment|contact|committee-[a-z-]+)\.html)?$/.test(path);
   const params = new URLSearchParams(location.search);
+  // Redirects never wait for analytics. Recover only validated same-origin link codes.
+  if(path==='/' && document.referrer && !params.has('utm_source')){
+    const ref=new URL(document.referrer);
+    if(ref.origin===location.origin){
+      if(/^\/ig(?:\.html)?$/.test(ref.pathname)){
+        params.set('utm_source','instagram');
+        params.set('utm_medium','social');
+        params.set('utm_campaign','nscc2027');
+        params.set('utm_content','profile');
+      }else if(/^\/go(?:\.html)?$/.test(ref.pathname)){
+        const code=/^\?([ipfseco])([a-f0-9]{12})$/.exec(ref.search);
+        if(code){
+          const sources={i:'instagram',p:'poster',f:'flyer',s:'school',e:'email',c:'sponsor',o:'other'};
+          params.set('utm_source',sources[code[1]]);
+          params.set('utm_medium','outreach');
+          params.set('utm_campaign','nscc_'+code[2]);
+        }
+      }
+    }
+  }
   const cfg = {page_location:location.origin+(known ? path : '/404.html'),
     page_referrer:document.referrer ? new URL(document.referrer).origin : '',
     allow_google_signals:false, allow_ad_personalization_signals:false};

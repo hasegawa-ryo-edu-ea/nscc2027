@@ -43,3 +43,11 @@ for(const f of fs.readdirSync('.').filter(f=>f.endsWith('.html'))){
   }
 }
 assert.equal(placements.size,16);
+function redirected(referrer){
+ const w={};
+ vm.runInNewContext(read('metrics.js'),{...context,window:w,document:{...doc,referrer},location:new URL('https://www.nscc-seitokai.com/')});
+ return w.dataLayer[1][2];
+}
+assert.equal(redirected('https://www.nscc-seitokai.com/ig').campaign_content,'profile');
+assert.equal(redirected('https://www.nscc-seitokai.com/go?p0123456789ab').campaign_name,'nscc_0123456789ab');
+assert.equal(redirected('https://example.org/ig').campaign_source,undefined);

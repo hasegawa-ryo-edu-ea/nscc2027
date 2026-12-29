@@ -12,10 +12,10 @@
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="icon" href="icon.webp" type="image/webp">
 
-<script>try{if(document.referrer&&new URL(document.referrer).origin===location.origin)document.documentElement.classList.add('skip-intro')}catch(e){}</script>
+<script>try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&!/^\/(ig|go)(\.html)?$/.test(new URL(document.referrer).pathname))document.documentElement.classList.add('skip-intro')}catch(e){}</script>
 <noscript><style>#intro,#introSpacer{display:none}</style></noscript>
 <script defer src="/vendor/dist/web-vitals.iife.js?v=8fcf150"></script>
-<script src="/metrics.js?v=ig1"></script>
+<script src="/metrics.js?v=ig2"></script>
 </head>
 <body>
 <div id="intro" role="img" aria-label="全国生徒会大会2027 NSCC2027">
