@@ -75,11 +75,13 @@ def chart(tab,title,x,y,n=2,kind='LINE',start=1):
  return {'addChart':{'chart':{'spec':{'title':title,'basicChart':spec},'position':{'overlayPosition':{'anchorCell':{'sheetId':0,'rowIndex':y,'columnIndex':x},'widthPixels':515,'heightPixels':285}}}}}
 def init(key,t):
  p=book(key,t)
- if ids.get(key+'ready'):return
+ if ids.get(key+'ready'):
+  if ids.get('schema')!=len(t):raise RuntimeError('既存ブックの構成が異なります。新規ブックへ移行してください')
+  return
  put(p,{k+'!A1':[v.split('|')] for k,v in t.items()})
  ops=[]
  for i in range(len(t)):
-  ops.extend([{'repeatCell':{'range':{'sheetId':i,'endRowIndex':1},'cell':{'userEnteredFormat':{'backgroundColor':{'red':0.04,'green':0.22,'blue':0.35},'textFormat':{'bold':True,'foregroundColor':{'red':1,'green':1,'blue':1}},'verticalAlignment':'MIDDLE'}},'fields':'userEnteredFormat'}},{'updateDimensionProperties':{'range':{'sheetId':i,'dimension':'COLUMNS','startIndex':0,'endIndex':7},'properties':{'pixelSize':180},'fields':'pixelSize'}}])
+  ops.extend([{'repeatCell':{'range':{'sheetId':i,'endRowIndex':1},'cell':{'userEnteredFormat':{'backgroundColor':{'red':0.04,'green':0.22,'blue':0.35},'textFormat':{'bold':True,'foregroundColor':{'red':1,'green':1,'blue':1}},'verticalAlignment':'MIDDLE'}},'fields':'userEnteredFormat'}},{'updateDimensionProperties':{'range':{'sheetId':i,'dimension':'COLUMNS','startIndex':0,'endIndex':min(7,max(4,len(list(t.values())[i].split('|'))))},'properties':{'pixelSize':180},'fields':'pixelSize'}}])
  if t==tabs:
   ops.extend([chart('直近30分','直近30分 ｜ 分ごとの推移',0,6),chart('推移','日別 ｜ PVと利用者数',3,6),chart('地方別','地方別 ｜ 今年のPV',0,21,1,'COLUMN'),chart('推移','参加申込 ｜ 日別のボタンクリック人数',3,21,1,'COLUMN',4)])
   for j,(name,title,n) in enumerate([('運用推移','PVと7日移動平均',2),('品質推移','表示・応答・安定性の良好率',3),('全国推移','アクセスがあった都道府県数',1),('検索推移','検索表示｜指名と一般',2),('関心推移','関心の推移｜段階別人数',4),('コンテンツ','累計PVランキング',1)]):
@@ -92,7 +94,7 @@ def init(key,t):
  for i in range(0,len(ops),18):call('sheets spreadsheets batchUpdate',p,{'requests':ops[i:i+18]})
  if t==tabs:
   put(p,{'概要!A2':[['30分利用者 ↓','=SUM(推移!B2:B31)','=IFERROR(INDEX(運用!E:E,2),0)','=IFERROR(運用!D2,0)','=SUM(推移!E2:E31)','=運用!A2'],['=運用!B2','申込フォーム未接続','地域はGA4推定','時刻は日本時間'],['分別履歴は取得時点の速報。欠測時間は空白。日別は再集計値。'],['ファネルは段階別の利用者数。申込数は未接続。検索日は米国太平洋時間。']],'ヒートマップ!B2':[['mobile','grid_click']],'ヒートマップ!A3':[['端末は mobile / desktop / tablet、種別は grid_click / rage_click / dead_click。左上がページの先頭。']],'運用!A1':[['更新時刻','30分利用者','状態','30日利用者','前日PV','日次集計日時']]},'USER_ENTERED')
- ids[key+'ready']=True;save()
+ ids['schema']=len(t);ids[key+'ready']=True;save()
 if __name__=='__main__':
  init('アクセス分析',tabs)
  print(ids['アクセス分析'])

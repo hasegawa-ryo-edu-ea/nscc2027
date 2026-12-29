@@ -55,12 +55,15 @@ function runLive(){
  const last=t.getLastRow();
  const cutoff=last>1?t.getRange(last,1).getDisplayValue():'';
  if(last>45000){
+   if(remaining<30000)throw Error('アーカイブの空き不足');
+   remaining-=4000;
    const book=t.getParent(),name='分別_'+stamp(now,'yyyyMMdd_HHmm');
    t.setName(name);
    const fresh=book.insertSheet('分別履歴');
    fresh.deleteColumns(5,fresh.getMaxColumns()-4);
    fresh.setFrozenRows(1);
    fresh.getRange('A1:D1').setValues([['時刻','表示回数','利用者数','急増判定']]);
+   fresh.getRange(2,1,60,1).setNumberFormat('@');
    fresh.getRange(2,1,60,4).setValues(t.getRange(last-59,1,60,4).getValues());
    t.deleteRows(last-59,60)
  }
