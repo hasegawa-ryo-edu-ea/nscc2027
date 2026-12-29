@@ -19,7 +19,7 @@ assert.equal(api.route({...check,code}).ok,false);
 const req={action:'issue',token,label:'=test',path:'/',source:'poster'};
 assert.equal(api.route({...req,path:'https://example.org'}).ok,false);
 assert.equal(api.route({...req,token:''}).auth,true);
-assert.match(api.route(req).url,/^https:\/\/www\.nscc-seitokai\.com\/\?utm_source=poster&utm_medium=outreach&utm_campaign=nscc_/);
+assert.match(api.route(req).url,/^https:\/\/www\.nscc-seitokai\.com\/go\?p[a-f0-9]{12}$/);
 assert.equal(rows[0][2],"'=test");
 api.route({action:'logout',token});assert.equal(api.route(req).auth,true);
 const a=load('Reports',{});

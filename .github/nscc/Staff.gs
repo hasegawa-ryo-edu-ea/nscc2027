@@ -70,9 +70,11 @@ function route(p){
  if(p.action==='listStaff')return {ok:true,items:articles(member)};
  const id=Utilities.getUuid();
  if(p.action==='issue'){
-   if(!['instagram','poster','flyer','school','email','sponsor','other'].includes(p.source)||!['/','/overview.html','/program.html','/recruitment.html'].includes(p.path)||typeof p.label!=='string'||!p.label.trim()||p.label.length>48)return bad;
-   const name='nscc_'+id.slice(0,13);
-   const url='https://www.nscc-seitokai.com'+p.path+'?utm_source='+p.source+'&utm_medium=outreach&utm_campaign='+name;
+   if(!['instagram','poster','flyer','school','email','sponsor','other'].includes(p.source)||p.path!=='/'||typeof p.label!=='string'||!p.label.trim()||p.label.length>48)return bad;
+   const code=id.replace(/-/g,'').slice(0,12);
+   const name='nscc_'+code;
+   const prefix={instagram:'i',poster:'p',flyer:'f',school:'s',email:'e',sponsor:'c',other:'o'};
+   const url='https://www.nscc-seitokai.com/go?'+prefix[p.source]+code;
    const tab=SpreadsheetApp.openById(REPORT_ID).getSheetByName('広報URL');
    const i=tab.getLastRow()+1;
    tab.appendRow([new Date(),p.source,safe(p.label),name,p.path,url,'=SUMIF(流入!D:D,D'+i+',流入!E:E)']);

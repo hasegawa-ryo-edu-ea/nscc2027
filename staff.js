@@ -17,7 +17,7 @@
     $('issued').hidden = $('copyLink').hidden = true;
     setMsg('linkMsg', '発行中…');
     try {
-      const r = await api('issue', {token, source:$('medium').value, label:$('placement').value.trim(), path:$('destination').value});
+      const r = await api('issue', {token, source:$('medium').value, label:$('placement').value.trim(), path:'/'});
       if (handleAuthFail(r)) return;
       if (!r.ok) return setMsg('linkMsg',r.error,true);
       $('issued').value = r.url;
