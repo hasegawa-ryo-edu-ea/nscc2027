@@ -30,6 +30,7 @@
     items.forEach(function (item, i) {
       var article = document.createElement('article');
       article.className = 'nf-item';
+      article.dataset.article = 'news_' + String(item.id || item.date).replace(/[^a-zA-Z0-9-]/g, '').slice(0, 40);
       if (i >= LIMIT) article.hidden = true;
 
       var meta = document.createElement('p');

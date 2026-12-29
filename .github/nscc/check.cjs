@@ -18,3 +18,14 @@ for(let i=0;i<3;i++) listeners.click({detail:1,clientX:24,clientY:75,target:{clo
 assert.equal(win.dataLayer.filter(e=>e[1]==='rage_click').length,1);
 assert.equal(win.dataLayer.filter(e=>e[1]==='grid_click').length,3);
 console.log('Public tags, campaign, privacy, grid and repeat click checks passed');
+
+for(let i=0;i<300;i++) listeners.click({detail:1,clientX:24,clientY:75,target:{closest:()=>null}});
+assert(win.dataLayer.length<=92);
+assert(fs.existsSync('vendor/dist/web-vitals.iife.js'));
+for(const f of fs.readdirSync('.').filter(f=>f.endsWith('.html'))){
+  const html=read(f);
+  for(const [,url] of html.matchAll(/(?:href|src)="([^"?#]+)(?:[?#][^"]*)?"/g)){
+    if(/^(?:[a-z]+:|\/\/)/i.test(url))continue;
+    assert(fs.existsSync(decodeURIComponent(url.replace(/^\//,''))||'.'),f+' → '+url);
+  }
+}

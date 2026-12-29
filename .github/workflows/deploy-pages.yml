@@ -22,7 +22,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - run: node .github/nscc/check.cjs
+      - name: Validate public analytics and offline report generation
+        run: |
+          node .github/nscc/check.cjs
+          node .github/nscc/reports-test.cjs
+          python3 -B .github/nscc/dryrun.py
       - uses: actions/configure-pages@v6
       - name: Prepare static website
         run: |
