@@ -9,11 +9,6 @@ const committees = [
   {slug:'ict', badge:'ICT部', desc:'本サイトの制作や業務効率化など、ICTを活用した大会運営を担当します。'},
 ];
 
-const news = [
-  {date:'10.28', tag:'お知らせ', text:'開催日：2027年3月24日〜26日に決定！'},
-  {date:'10.07', tag:'お知らせ', text:'全国生徒会大会2027 特設サイトを公開しました。'},
-];
- 
 function renderDropdown(){
   const el = document.getElementById('committeeMenu');
   if(!el) return;
@@ -23,17 +18,6 @@ function renderDropdown(){
   ).join('');
 }
  
-function renderNews(){
-  const el = document.getElementById('newsList');
-  if(!el) return;
-  el.innerHTML = news.map(n => `
-    <li>
-      <span class="news-date">${n.date}</span>
-      <span class="news-tag">${n.tag}</span>
-      <span>${n.text}</span>
-    </li>`).join('');
-}
-
 function setDropdownOpen(open){
   const dd = document.getElementById('committeeDropdown');
   const toggle = document.getElementById('committeeToggle');
@@ -78,7 +62,6 @@ function setActiveNav(){
 // 各ページの末尾で読み込むため、後続のNEWS用スクリプトを待たずに初期化する。
 (function initNavigation() {
   renderDropdown();
-  renderNews();
   setActiveNav();
 
   const dropdown = document.getElementById('committeeDropdown');
