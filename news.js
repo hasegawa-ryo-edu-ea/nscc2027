@@ -1,13 +1,11 @@
 // ホームページのお知らせ表示
 // 最新3件を表示し、4件目以降は「もっと見る」を押すと表示する。
-// GASのURLが未設定、または読み込みに失敗した場合は、ページに元からあるお知らせをそのまま残す。
 (function () {
   'use strict';
 
   var LIMIT = 3;
   var box = document.getElementById('newsFeed');
   if (!box) return;
-  if (typeof NSCC_API === 'undefined' || NSCC_API.indexOf('http') !== 0) return;
 
   function formatDate(s) {
     return String(s).replace(/-/g, '.');
@@ -15,14 +13,6 @@
 
   function render(items) {
     box.innerHTML = '';
-
-    if (!items.length) {
-      var empty = document.createElement('p');
-      empty.className = 'nf-empty';
-      empty.textContent = '現在、お知らせはありません。';
-      box.appendChild(empty);
-      return;
-    }
 
     var list = document.createElement('div');
     list.className = 'nf-list';
@@ -83,14 +73,39 @@
     }
   }
 
-  fetch(NSCC_API + '?action=list')
-    .then(function (res) { return res.json(); })
-    .then(function (data) {
-      if (!data || !data.ok) return;
-      render(data.items || []);
-      // 取得できたら、元からあるお知らせの一覧は隠す
-      var old = document.getElementById('newsList');
-      if (old) old.style.display = 'none';
-    })
-    .catch(function () { /* 失敗時は既存の表示を残す */ });
+  function showError() {
+    var message = document.createElement('p');
+    message.className = 'nf-empty';
+    message.textContent = 'お知らせを読み込めませんでした。';
+    box.replaceChildren(message);
+  }
+
+  async function loadNews() {
+    if (typeof NSCC_API !== 'string' || !NSCC_API.startsWith('http')) {
+      showError();
+      return;
+    }
+
+    // 一時的な通信障害や空の応答の場合は一度だけ再取得する。
+    for (var attempt = 0; attempt < 2; attempt++) {
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 10000);
+      try {
+        var response = await fetch(NSCC_API + '?action=list', { signal: controller.signal });
+        if (!response.ok) continue;
+        var data = await response.json();
+        if (data && data.ok && Array.isArray(data.items) && data.items.length) {
+          render(data.items);
+          return;
+        }
+      } catch (error) {
+        // タイムアウトや不正な応答も取得失敗として扱う。
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    showError();
+  }
+
+  loadNews();
 })();
