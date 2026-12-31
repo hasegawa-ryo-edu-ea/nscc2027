@@ -110,15 +110,7 @@
   section h2{font-size:1.9rem;color:var(--purple-deep);margin:0 0 26px;}
 
   /* NEWS */
-  .news-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;}
-  .news-list li{
-    display:flex;gap:18px;padding:16px 4px;border-bottom:1px dashed var(--line);
-    align-items:baseline;flex-wrap:wrap;
-  }
-  .news-date{color:var(--teal-text);font-weight:700;min-width:96px;}
-  .news-tag{
-    color:var(--purple-text);font-size:.8rem;font-weight:700;
-  }
+  #newsFeed:empty{min-height:8rem;}
 
   /* about */
   .about-grid{display:flex;flex-direction:column;gap:34px;}
