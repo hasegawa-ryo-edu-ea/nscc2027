@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=news-load-1">
 <link rel="stylesheet" href="news.css">
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="icon" href="icon.webp" type="image/webp">
@@ -27,7 +27,7 @@
 })();
 </script>
 <noscript><style>#intro,#introSpacer{display:none}</style></noscript>
-<script defer src="/vendor/dist/web-vitals.iife.js?v=8fcf150"></script>
+<script defer src="/vendor/dist/web-vitals.iife.js?v=news-load-1"></script>
 <script src="/metrics.js?v=ig2"></script>
 </head>
 <body>
@@ -74,8 +74,7 @@
 
   <section id="news">
     <h2>NEWS</h2>
-    <ul class="news-list" id="newsList"></ul>
-    <div id="newsFeed"></div>
+    <div id="newsFeed" aria-live="polite"></div>
   </section>
 
   <section id="about">
